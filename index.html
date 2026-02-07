@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For My Boy 🤍</title>
+
+<style>
+body{
+  margin:0;
+  height:100vh;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  background:#ffffff;
+  font-family:'Segoe UI', sans-serif;
+  text-align:center;
+  color:#000;
+  overflow:hidden;
+}
+
+.container{
+  width:90%;
+  max-width:400px;
+}
+
+.hidden{ display:none; }
+
+/* Tap animation */
+.tap{
+  font-size:26px;
+  animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+  0%,100%{transform:scale(1);}
+  50%{transform:scale(1.1);}
+}
+
+/* Buttons */
+button{
+  padding:12px 25px;
+  font-size:18px;
+  border:none;
+  border-radius:25px;
+  cursor:pointer;
+  margin:10px;
+}
+
+#yes{
+  background:#000;
+  color:#fff;
+}
+
+#no{
+  background:#eee;
+  color:#000;
+  position:absolute;
+}
+
+.buttons{
+  position:relative;
+  height:120px;
+}
+
+/* Hearts */
+.heart{
+  position:fixed;
+  bottom:-20px;
+  font-size:22px;
+  animation:floatUp 5s linear infinite;
+  opacity:0.85;
+}
+
+@keyframes floatUp{
+  0%{
+    transform:translateY(0) scale(1);
+    opacity:1;
+  }
+  100%{
+    transform:translateY(-110vh) scale(1.4);
+    opacity:0;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+  <!-- TAP TO OPEN -->
+  <div id="tapScreen" onclick="openCard()">
+    <div class="tap">💕 Tap to open 💕</div>
+  </div>
+
+  <!-- QUESTION SCREEN -->
+  <div id="content" class="hidden">
+
+    <h2>Heyyy my boy!! 🥹❤️</h2>
+
+    <p>
+      You make my heart smile a little extra 🤩❤️<br>
+      and I blush because of you 🙈
+    </p>
+
+    <p><b>Will you be my Valentine? 🥰</b></p>
+    <p>Blushing already 😳</p>
+
+    <div class="buttons">
+      <button id="yes" onclick="yesClicked()">YES 🤍</button>
+      <button id="no"
+        onmouseover="moveNo()"
+        ontouchstart="moveNo()">NO 😏</button>
+    </div>
+
+  </div>
+
+  <!-- FINAL SCREEN -->
+  <div id="final" class="hidden">
+
+    <h2>He said YES 🥹🥳😘</h2>
+
+    <p>
+      And my heart is officially<br>
+      <b>VERY VERY HAPPY ❤️✨</b>
+    </p>
+
+    <p>Happy Valentine’s Day, my love 🤍</p>
+  </div>
+
+</div>
+
+<script>
+function openCard(){
+  tapScreen.classList.add("hidden");
+  content.classList.remove("hidden");
+}
+
+function moveNo(){
+  const btn = document.getElementById("no");
+  const x = Math.random() * 200 - 100;
+  const y = Math.random() * 150 - 75;
+  btn.style.transform = `translate(${x}px, ${y}px)`;
+}
+
+function yesClicked(){
+  content.classList.add("hidden");
+  final.classList.remove("hidden");
+
+  // Hearts start AFTER text is seen
+  setTimeout(startHearts, 1200);
+}
+
+function startHearts(){
+  setInterval(() => {
+    const heart = document.createElement("div");
+    heart.className = "heart";
+    heart.innerHTML = "❤️";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (3 + Math.random() * 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }, 300);
+}
+</script>
+
+</body>
+</html>
+
